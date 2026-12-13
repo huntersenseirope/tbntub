@@ -1,0 +1,42 @@
+[project]
+name = "quant-demo"
+version = "2.0.0"
+description = "个人量化交易 Demo：期货回测最小闭环（数据 → 策略 → 回测 → 绩效报告）"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "akshare>=1.18",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+
+# 可选依赖：Streamlit 看板（uv sync --extra dashboard）
+# 可选依赖：SimNow 仿真链路（uv sync --extra live）
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.40"]
+live = ["openctp-ctp>=6.7"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# 脚本先插入项目根到 sys.path 再 import 项目包，E402 属预期行为
+"scripts/*.py" = ["E402"]
+"dashboard/*.py" = ["E402"]
+
+# 国内镜像：加速依赖安装（清华 PyPI 源）
+[[tool.uv.index]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
